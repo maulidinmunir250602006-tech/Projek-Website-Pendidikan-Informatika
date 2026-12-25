@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ berita.judul }} - Pendidikan Informatika{% endblock %}
+
+{% block content %}
+<article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <a href="{% url 'home' %}#berita" class="text-sm text-cyan-400 hover:underline font-mono">&larr; Kembali ke Beranda</a>
+    <span class="block text-xs font-mono text-emerald-400 mt-6">{{ berita.tanggal_publikasi|date:"d M Y" }} • {{ berita.kategori }}</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-white mt-3 leading-tight">{{ berita.judul }}</h1>
+    {% if berita.gambar %}
+        <img src="{{ berita.gambar.url }}" alt="{{ berita.judul }}" class="w-full h-72 object-cover rounded-2xl mt-8 border border-slate-800">
+    {% endif %}
+    <div class="text-slate-300 mt-8 leading-relaxed space-y-4">
+        {{ berita.isi|linebreaks }}
+    </div>
+</article>
+{% endblock %}

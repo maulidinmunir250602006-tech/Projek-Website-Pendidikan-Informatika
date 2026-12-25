@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section id="beranda" class="relative overflow-hidden bg-grid border-b border-slate-800/80">
+    <div class="absolute inset-0 bg-gradient-to-b from-cyan-500/5 via-transparent to-slate-950 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 items-center relative">
+        <div>
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs font-mono">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Program Studi Terakreditasi • FMIPA
+            </span>
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-white mt-5 leading-tight tracking-tight">
+                Mencetak Pendidik &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">Developer Masa Depan</span>
+            </h1>
+            <p class="text-slate-400 mt-5 text-base sm:text-lg leading-relaxed max-w-xl">
+                Memadukan kompetensi teknologi informasi, rekayasa perangkat lunak, dan pedagogi modern dengan nilai <em>Bersaing dan Berbudaya Santri</em>.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-4">
+                <a href="#kurikulum" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-semibold text-sm hover:opacity-90 transition shadow-lg shadow-cyan-500/20">
+                    Jelajahi Kurikulum
+                </a>
+                <a href="#karya" class="px-6 py-3 rounded-xl border border-slate-700 hover:border-cyan-400/60 bg-slate-900/60 text-white font-medium text-sm transition">
+                    Lihat Karya Mahasiswa
+                </a>
+            </div>
+        </div>
+
+        <!-- Interactive Code Card -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden backdrop-blur">
+            <div class="flex items-center justify-between px-4 py-3 bg-slate-950/80 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                </div>
+                <span class="text-xs font-mono text-slate-500">prodi_informatika.py</span>
+            </div>
+            <pre class="p-6 text-xs sm:text-sm font-mono leading-relaxed overflow-x-auto text-slate-300"><code><span class="text-cyan-400">class</span> <span class="text-emerald-400">PendidikanInformatika</span>:
+    universitas = <span class="text-amber-300">"Universitas Hamzanwadi"</span>
+    fakultas    = <span class="text-amber-300">"FMIPA"</span>
+    motto       = <span class="text-amber-300">"Bersaing & Berbudaya Santri"</span>
+
+    <span class="text-cyan-400">def</span> <span class="text-blue-400">kompetensi_utama</span>(self):
+        <span class="text-cyan-400">return</span> [
+            <span class="text-amber-300">"Pendidik TIK Profesional"</span>,
+            <span class="text-amber-300">"Software & Web Engineer"</span>,
+            <span class="text-amber-300">"UI/UX & EdTech Developer"</span>,
+            <span class="text-amber-300">"Network & AI Specialist"</span>,
+        ]</code></pre>
+        </div>
+    </div>
+</section>
+
+<!-- Statistik Dosen -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-10">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center shadow-xl">
+            <span class="text-3xl font-extrabold text-cyan-400">{{ statistik.asisten_ahli|default:"8" }}</span>
+            <p class="text-slate-400 text-sm mt-1">Asisten Ahli</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center shadow-xl">
+            <span class="text-3xl font-extrabold text-emerald-400">{{ statistik.lektor|default:"15" }}</span>
+            <p class="text-slate-400 text-sm mt-1">Lektor</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center shadow-xl">
+            <span class="text-3xl font-extrabold text-cyan-400">{{ statistik.lektor_kepala|default:"1" }}</span>
+            <p class="text-slate-400 text-sm mt-1">Lektor Kepala</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center shadow-xl">
+            <span class="text-3xl font-extrabold text-emerald-400">{{ statistik.profesor|default:"0" }}</span>
+            <p class="text-slate-400 text-sm mt-1">Profesor</p>
+        </div>
+    </div>
+</section>
+
+<!-- Profil Lulusan -->
+<section id="profil" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="text-center max-w-2xl mx-auto">
+        <span class="text-cyan-400 font-mono text-xs uppercase tracking-widest">Prospek Karier</span>
+        <h2 class="text-3xl font-bold text-white mt-2">Profil Lulusan</h2>
+        <p class="text-slate-400 mt-3 text-sm">Lulusan dibekali kombinasi kuat antara ilmu kependidikan dan rekayasa teknologi informasi.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 mt-12">
+        <div class="bg-slate-900/70 border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-6 transition">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 font-mono font-bold">01</div>
+            <h3 class="text-lg font-bold text-white mt-4">Pendidik Informatika</h3>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed">Guru TIK / Informatika profesional di sekolah menengah, madrasah, maupun instruktur pelatihan IT bersertifikat.</p>
+        </div>
+        <div class="bg-slate-900/70 border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-6 transition">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono font-bold">02</div>
+            <h3 class="text-lg font-bold text-white mt-4">Software &amp; Web Developer</h3>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed">Perancang dan pengembang aplikasi web, mobile, serta sistem informasi akademik maupun industri.</p>
+        </div>
+        <div class="bg-slate-900/70 border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-6 transition">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 font-mono font-bold">03</div>
+            <h3 class="text-lg font-bold text-white mt-4">EdTech &amp; Network Specialist</h3>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed">Pengembang media pembelajaran interaktif, LMS, administrator jaringan, hingga praktisi data &amp; AI.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Kurikulum -->
+<section id="kurikulum" class="bg-slate-900/40 border-y border-slate-800/80 py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+                <span class="text-emerald-400 font-mono text-xs uppercase tracking-widest">Akademik</span>
+                <h2 class="text-3xl font-bold text-white mt-2">Struktur Kurikulum</h2>
+            </div>
+            <span class="text-xs font-mono text-slate-500">Kelola data lengkap di /admin/</span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
+            {% for mk in kurikulum %}
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 flex items-start justify-between gap-4">
+                <div>
+                    <span class="text-xs font-mono text-cyan-400">{{ mk.kode }} • Semester {{ mk.semester }}</span>
+                    <h3 class="font-semibold text-white mt-1">{{ mk.nama }}</h3>
+                    <p class="text-xs text-slate-500 mt-1">{{ mk.rumpun }}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-emerald-400 shrink-0">{{ mk.sks }} SKS</span>
+            </div>
+            {% empty %}
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-5">
+                <span class="text-xs font-mono text-cyan-400">INF101 • Semester 1</span>
+                <h3 class="font-semibold text-white mt-1">Algoritma &amp; Pemrograman Dasar</h3>
+                <p class="text-xs text-slate-500 mt-1">Rumpun Pemrograman • 3 SKS</p>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-5">
+                <span class="text-xs font-mono text-cyan-400">INF204 • Semester 3</span>
+                <h3 class="font-semibold text-white mt-1">Pemrograman Web (Django &amp; JS)</h3>
+                <p class="text-xs text-slate-500 mt-1">Rumpun RPL • 3 SKS</p>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-5">
+                <span class="text-xs font-mono text-cyan-400">INF302 • Semester 5</span>
+                <h3 class="font-semibold text-white mt-1">Media Pembelajaran Interaktif</h3>
+                <p class="text-xs text-slate-500 mt-1">Rumpun Kependidikan • 3 SKS</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Karya Mahasiswa -->
+<section id="karya" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div>
+        <span class="text-cyan-400 font-mono text-xs uppercase tracking-widest">Portofolio</span>
+        <h2 class="text-3xl font-bold text-white mt-2">Karya Mahasiswa</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 mt-10">
+        {% for karya in karya_list %}
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col">
+            {% if karya.gambar %}
+                <img src="{{ karya.gambar.url }}" alt="{{ karya.judul }}" class="w-full h-44 object-cover">
+            {% else %}
+                <div class="h-44 bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center font-mono text-cyan-400/60 text-sm">&lt;{{ karya.get_kategori_display }} /&gt;</div>
+            {% endif %}
+            <div class="p-5 flex-1 flex flex-col">
+                <span class="text-xs font-mono text-emerald-400">{{ karya.get_kategori_display }}</span>
+                <h3 class="text-lg font-bold text-white mt-1">{{ karya.judul }}</h3>
+                <p class="text-slate-400 text-sm mt-2 flex-1">{{ karya.deskripsi|truncatewords:18 }}</p>
+                <p class="text-xs text-slate-500 mt-4 font-mono">Oleh {{ karya.nama_mahasiswa }} ({{ karya.angkatan }})</p>
+            </div>
+        </div>
+        {% empty %}
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden p-6">
+            <span class="text-xs font-mono text-emerald-400">Web App</span>
+            <h3 class="text-lg font-bold text-white mt-2">Sistem E-Learning Berbasis Django</h3>
+            <p class="text-slate-400 text-sm mt-2">Platform pembelajaran daring interaktif dengan fitur kuis otomatis dan modul praktikum.</p>
+            <p class="text-xs text-slate-500 mt-4 font-mono">Contoh Data — Tambahkan di /admin/</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden p-6">
+            <span class="text-xs font-mono text-cyan-400">AI / Data Science</span>
+            <h3 class="text-lg font-bold text-white mt-2">Klasifikasi Gaya Belajar Siswa</h3>
+            <p class="text-slate-400 text-sm mt-2">Penerapan machine learning untuk membantu guru menyesuaikan metode pengajaran di kelas.</p>
+            <p class="text-xs text-slate-500 mt-4 font-mono">Contoh Data — Tambahkan di /admin/</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden p-6">
+            <span class="text-xs font-mono text-emerald-400">Media Pembelajaran</span>
+            <h3 class="text-lg font-bold text-white mt-2">Game Edukasi Jaringan Komputer</h3>
+            <p class="text-slate-400 text-sm mt-2">Simulasi interaktif topologi jaringan dan subnetting untuk siswa SMK/SMA.</p>
+            <p class="text-xs text-slate-500 mt-4 font-mono">Contoh Data — Tambahkan di /admin/</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Berita Terbaru -->
+<section id="berita" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+    <div>
+        <span class="text-emerald-400 font-mono text-xs uppercase tracking-widest">Informasi &amp; Kegiatan</span>
+        <h2 class="text-3xl font-bold text-white mt-2">Berita Terbaru</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 mt-10">
+        {% for item in berita_terbaru %}
+        <article class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col">
+            {% if item.gambar %}
+                <img src="{{ item.gambar.url }}" alt="{{ item.judul }}" class="w-full h-44 object-cover">
+            {% endif %}
+            <div class="p-5 flex-1 flex flex-col">
+                <span class="text-xs font-mono text-cyan-400">{{ item.tanggal_publikasi|date:"d M Y" }} • {{ item.kategori }}</span>
+                <h3 class="text-lg font-bold text-white mt-2">{{ item.judul }}</h3>
+                <p class="text-slate-400 text-sm mt-2 flex-1">{{ item.ringkasan|truncatewords:20 }}</p>
+                <a href="{% url 'berita_detail' item.slug %}" class="text-emerald-400 hover:text-emerald-300 text-sm font-medium mt-4 inline-block">
+                    Baca selengkapnya &rarr;
+                </a>
+            </div>
+        </article>
+        {% empty %}
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+            <span class="text-xs font-mono text-cyan-400">10 Jul 2025 • Prestasi</span>
+            <h3 class="text-lg font-bold text-white mt-2">Alumni Pendidikan Informatika Diterima LPDP di Northern Virginia</h3>
+            <p class="text-slate-400 text-sm mt-2">Prestasi membanggakan dari alumni prodi yang berhasil melanjutkan studi ke luar negeri.</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+            <span class="text-xs font-mono text-cyan-400">10 Jul 2025 • HMPS</span>
+            <h3 class="text-lg font-bold text-white mt-2">Informatic Club: Pelatihan Pemrograman Dasar Mingguan</h3>
+            <p class="text-slate-400 text-sm mt-2">Program rutin HMPS Pendidikan Informatika untuk mengasah logika dan coding mahasiswa.</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+            <span class="text-xs font-mono text-cyan-400">10 Jul 2025 • MBKM</span>
+            <h3 class="text-lg font-bold text-white mt-2">Universitas Hamzanwadi Raih 40 Kuota MSIB Batch 7</h3>
+            <p class="text-slate-400 text-sm mt-2">Kesempatan magang dan studi independen bersertifikat di berbagai perusahaan teknologi.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
